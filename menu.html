@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>قائمة الطعام | هنا قهوتنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4b3621;
+            --secondary-color: #d4a373;
+            --bg-color: #fcf9f4;
+            --text-color: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding-bottom: 40px;
+        }
+
+        /* تصميم الهيدر (مشابه للصفحة الرئيسية) */
+        header {
+            background-color: #fff;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .logo span { color: var(--secondary-color); }
+
+        .back-btn {
+            text-decoration: none;
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        /* تصميم أقسام المنيو */
+        .menu-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .menu-section {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid #eee;
+            transition: 0.3s;
+        }
+
+        .menu-section:hover {
+            transform: translateY(-3px);
+            border-color: var(--secondary-color);
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+        }
+
+        .item span:first-child {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .price-tag {
+            background-color: var(--bg-color);
+            color: var(--secondary-color);
+            font-weight: 900;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">هنا <span>قهوتنا</span></a>
+        <a href="index.html" class="back-btn">⬅ القائمة الرئيسية</a>
+    </header>
+
+    <div class="menu-container">
+        <h1>قائمة المشروبات والحلويات</h1>
+
+        <div class="menu-section">
+            <h2>☕ القهوة والمشروبات الساخنة</h2>
+            <div class="item"><span>نورمال</span><span class="price-tag">7 درهم</span></div>
+            <div class="item"><span>سبيسيال</span><span class="price-tag">10 درهم</span></div>
+            <div class="item"><span>قهوة ذهب</span><span class="price-tag">8 درهم</span></div>
+            <div class="item"><span>2× إسبرسو</span><span class="price-tag">10 درهم</span></div>
+            <div class="item"><span>كابوشينو</span><span class="price-tag">10 درهم</span></div>
+            <div class="item"><span>أمريكانو</span><span class="price-tag">9 درهم</span></div>
+            <div class="item"><span>نسكافي كبير</span><span class="price-tag">10 درهم</span></div>
+            <div class="item"><span>قهوة حليب كبير</span><span class="price-tag">10 درهم</span></div>
+            <div class="item"><span>نسكافي صغير</span><span class="price-tag">7 درهم</span></div>
+            <div class="item"><span>براد أتاي</span><span class="price-tag">6 درهم</span></div>
+            <div class="item"><span>كأس أتاي</span><span class="price-tag">5 درهم</span></div>
+        </div>
+
+        <div class="menu-section">
+            <h2>🥤 مياه معدنية</h2>
+            <div class="item"><span>ماء صغير</span><span class="price-tag">2 درهم</span></div>
+            <div class="item"><span>ماء متوسط</span><span class="price-tag">3.5 درهم</span></div>
+            <div class="item"><span>ماء كبير</span><span class="price-tag">6 درهم</span></div>
+        </div>
+
+        <div class="menu-section">
+            <h2>🍰 حلويات</h2>
+            <div class="item"><span>كعاب الغزال</span><span class="price-tag">5 درهم</span></div>
+            <div class="item"><span>حرشة</span><span class="price-tag">4 درهم</span></div>
+            <div class="item"><span>مسمن</span><span class="price-tag">4 درهم</span></div>
+            <div class="item"><span>حلوى</span><span class="price-tag">2 درهم</span></div>
+            <div class="item"><span>باسطة</span><span class="price-tag">2 درهم</span></div>
+            <div class="item"><span>باسطة شوكولا</span><span class="price-tag">3 درهم</span></div>
+            <div class="item"><span>ميلكا شوكولا</span><span class="price-tag">3 درهم</span></div>
+        </div>
+    </div>
+
+</body>
+</html>

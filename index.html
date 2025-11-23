@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هنا قهوتنا | طعم الأصالة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4b3621; /* لون القهوة الداكن */
+            --secondary-color: #d4a373; /* لون الذهبي */
+            --bg-color: #fcf9f4; /* خلفية كريمية فاتحة */
+            --text-color: #333;
+        }
+
+        html {
+            scroll-behavior: smooth; /* لجعل التنقل ناعماً عند الضغط على الروابط */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* الهيدر */
+        header {
+            background-color: #fff;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo span { color: var(--secondary-color); }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--secondary-color); }
+
+        .btn-main {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-main:hover { background-color: var(--secondary-color); }
+
+        /* الواجهة الرئيسية Hero */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4rem 5%;
+            min-height: 80vh;
+        }
+
+        .hero-text { flex: 1; padding-left: 2rem; }
+        .hero-text h1 { font-size: 3.5rem; color: var(--primary-color); line-height: 1.2; margin-bottom: 1rem; }
+        .hero-text p { font-size: 1.2rem; color: #666; margin-bottom: 2rem; max-width: 500px; }
+
+        .hero-img-container { flex: 1; display: flex; justify-content: center; align-items: center; }
+        .hero-img-blob {
+            width: 100%; max-width: 500px; height: 450px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(75, 54, 33, 0.4);
+            animation: float 6s ease-in-out infinite;
+        }
+        .hero-img-blob img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* قسم المنتجات */
+        .menu-section { padding: 4rem 5%; text-align: center; }
+        .section-title { color: var(--primary-color); margin-bottom: 3rem; font-size: 2rem; }
+        .cards-container { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+        
+        .card {
+            background: #fff; padding: 2rem; border-radius: 15px; width: 280px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid #eee;
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--secondary-color); }
+        .card h3 { color: var(--primary-color); margin: 1rem 0; }
+        .price { color: var(--secondary-color); font-weight: bold; font-size: 1.2rem; display: block; margin-bottom: 1rem; }
+
+        /* قسم عن القهوة */
+        .about-section {
+            background-color: #fff;
+            padding: 5rem 5%;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-top: 2rem;
+        }
+
+        .about-content { flex: 1; }
+        .about-content h2 { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 1.5rem; }
+        .about-content p { font-size: 1.1rem; line-height: 1.8; color: #555; margin-bottom: 2rem; }
+        .features-list { list-style: none; }
+        .features-list li {
+            margin-bottom: 1rem; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--primary-color);
+        }
+        .features-list li::before { content: "☕"; }
+        .about-image { flex: 1; height: 400px; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .about-image img { width: 100%; height: 100%; object-fit: cover; }
+        
+        /* قسم جهة الاتصال */
+        .contact-section {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+        
+        .contact-section h2 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .contact-item {
+            text-align: center;
+            max-width: 250px;
+        }
+        
+        .contact-item h3 {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        
+        .contact-item p, .contact-item a {
+            font-size: 1rem;
+            color: #ccc;
+            text-decoration: none;
+            line-height: 1.5;
+        }
+        
+        .contact-item a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* تذييل الصفحة */
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        /* متجاوب مع الموبايل */
+        @media (max-width: 768px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding-top: 2rem; }
+            .hero-text { padding-left: 0; margin-top: 2rem; }
+            nav ul { display: none; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-img-blob { height: 350px; width: 90%; }
+            .about-section { flex-direction: column; text-align: center; }
+            .features-list li { justify-content: center; }
+            .about-image { width: 100%; height: 300px; }
+            .contact-info { gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">هنا <span>قهوتنا</span></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="menu.html">قائمتنا</a></li>
+                <li><a href="#about">عن القهوة</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </nav>
+        <a href="menu.html" class="btn-main">اطلب الآن</a>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>ابدأ يومك<br>بمزاج عالي</h1>
+            <p>في "هنا قهوتنا"، لا نقدم مجرد قهوة. نحن نصنع لحظات من الهدوء والتركيز بأجود أنواع البن.</p>
+            <a href="menu.html" class="btn-main">تصفح المنيو</a>
+        </div>
+        <div class="hero-img-container">
+            <div class="hero-img-blob">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=800&auto=format&fit=crop" alt="كوب قهوة شهي">
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section">
+        <h2 class="section-title">الأكثر طلباً لدينا</h2>
+        <div class="cards-container">
+            <div class="card">
+                <h3>كابوشينو</h3>
+                <p>رغوة الحليب الكثيفة مع القهوة الغنية لطعم لا يقاوم.</p>
+                <span class="price">10 درهم</span>
+            </div>
+            <div class="card">
+                <h3>قهوة سبيسيال</h3>
+                <p>خلطتنا المميزة والمركزة لمزاج عالي طوال اليوم.</p>
+                <span class="price">10 درهم</span>
+            </div>
+            <div class="card">
+                <h3>قهوة حليب</h3>
+                <p>المذاق الأصلي الموزون (نص نص) لبداية يوم هادئة.</p>
+                <span class="price">8 درهم</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <h2>سر تميزنا في هنا قهوتنا</h2>
+            <p>
+                القهوة بالنسبة لنا ليست مجرد مشروب ساخن، بل هي فن وعلم. نحن نؤمن أن الكوب المثالي يبدأ من جودة الحبوب وينتهي بابتسامة الرضا على وجهك.
+                في "هنا قهوتنا"، نحرص على تقديم تجربة شعبية أصيلة بلمسة عصرية.
+            </p>
+            <ul class="features-list">
+                <li>تحميص طازج يضمن نكهة قوية ورائحة ذكية.</li>
+                <li>توازن مثالي بين الحليب والقهوة (نص نص).</li>
+                <li>أسعارنا في متناول الجميع وبجودة عالية.</li>
+            </ul>
+        </div>
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&auto=format&fit=crop" alt="تحضير القهوة">
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2>تواصل معنا</h2>
+        <p>مستعدون لاستقبال طلباتكم واستفساراتكم في أي وقت.</p>
+        
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>الموقع</h3>
+                <p>مقهى هنا قهوتنا</p>
+                <p>شارع القدس داخلة بوحسين</p>
+            </div>
+            <div class="contact-item">
+                <h3>الهاتف</h3>
+                <p><a href="tel:+212687069848">+212 687-069848</a></p>
+                <p>اتصل بنا الآن للاستفسار أو الطلبات الكبيرة.</p>
+            </div>
+            <div class="contact-item">
+                <h3>البريد الإلكتروني</h3>
+                <a href="mailto:hona_9ahwtona@yahoo.com">hona_9ahwtona@yahoo.com</a>
+                <p>للاقتراحات والتعاون المشترك.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © HM/PLAN =B 2026 - هنا قهوتنا</p>
+    </footer>
+
+</body>
+</html>
